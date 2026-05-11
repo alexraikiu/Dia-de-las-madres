@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de las Madres</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rosa: #f8c8d4;
+            --rosa-oscuro: #e8a0b4;
+            --rosa-profundo: #c4607a;
+            --blanco: #fff8f9;
+            --texto: #7a3a4a;
+        }
+
+        body {
+            background-color: var(--rosa);
+            font-family: 'Lato', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Pétalos decorativos de fondo */
+        body::before, body::after {
+            content: "🌸";
+            position: fixed;
+            font-size: 120px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        body::before { top: -20px; left: -20px; transform: rotate(-20deg); }
+        body::after  { bottom: -20px; right: -20px; transform: rotate(20deg); }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            z-index: 1;
+        }
+
+        .flores {
+            font-size: 48px;
+            margin-bottom: 16px;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-10px); }
+        }
+
+        .subtitulo {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 18px;
+            color: var(--rosa-profundo);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .titulo-nombre {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(28px, 5vw, 48px);
+            color: var(--rosa-profundo);
+            margin-bottom: 32px;
+            opacity: 0.85;
+        }
+
+        .titulo-principal {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 96px);
+            font-weight: 700;
+            color: var(--texto);
+            line-height: 1.1;
+            margin-bottom: 40px;
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .titulo-principal:hover {
+            color: var(--rosa-profundo);
+            transform: scale(1.03);
+        }
+
+        .titulo-principal::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--rosa-profundo);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .titulo-principal:hover::after {
+            width: 80%;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: var(--rosa-profundo);
+            opacity: 0.7;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            animation: parpadeo 2s ease-in-out infinite;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 0.7; }
+            50%       { opacity: 0.3; }
+        }
+
+        /* Modal del video */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(120, 40, 60, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.activo {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 760px;
+            box-shadow: 0 30px 80px rgba(120, 40, 60, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--rosa-profundo);
+            background: none;
+            border: none;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+
+        .cerrar:hover { transform: scale(1.3); }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        .firma {
+            margin-top: 40px;
+            font-size: 13px;
+            color: var(--rosa-profundo);
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="flores">🌸🌷🌸</div>
+
+        <p class="subtitulo">Para mi mamá</p>
+        <h2 class="titulo-nombre">Janneth Alvarado</h2>
+
+        <h1 class="titulo-principal" id="btnVideo">
+            Feliz Día<br>de las Madres
+        </h1>
+
+        <p class="hint">✨ toca el texto para una sorpresa ✨</p>
+
+        <p class="firma">Con amor 🤍</p>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="cerrar" id="cerrar">✕</button>
+            <div class="video-wrapper">
+                <iframe
+                    id="videoFrame"
+                    src=""
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnVideo = document.getElementById("btnVideo");
+        const modal    = document.getElementById("modal");
+        const cerrar   = document.getElementById("cerrar");
+        const frame    = document.getElementById("videoFrame");
+
+        const videoId  = "27G42ptSo90";
+        const videoUrl = "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+
+        btnVideo.addEventListener("click", function() {
+            frame.src = videoUrl;
+            modal.classList.add("activo");
+        });
+
+        cerrar.addEventListener("click", function() {
+            modal.classList.remove("activo");
+            frame.src = "";
+        });
+
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) {
+                modal.classList.remove("activo");
+                frame.src = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
